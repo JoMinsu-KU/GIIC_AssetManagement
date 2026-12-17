@@ -46,6 +46,22 @@ class AssetServiceStatusTest {
     @InjectMocks private AssetService assetService;
 
     @Test
+    void ordinaryAssetEditPreservesImportedGpuInfoInDetailResponse() {
+        Asset asset = asset(AssetStatus.NORMAL, null);
+        ReflectionTestUtils.setField(asset, "gpuInfo", "RTX4060 TI");
+        when(assetRepository.findById(1L)).thenReturn(Optional.of(asset));
+        AssetUpdateRequest request = new AssetUpdateRequest();
+        request.setName("수정된 자산명");
+        request.setSpec("수정된 규격");
+
+        assetService.updateAsset(1L, request);
+
+        assertThat(asset.getName()).isEqualTo("수정된 자산명");
+        assertThat(asset.getSpec()).isEqualTo("수정된 규격");
+        assertThat(assetService.getAssetDetail(1L).getGpuInfo()).isEqualTo("RTX4060 TI");
+    }
+
+    @Test
     void unusedCreationRequiresLocation() {
         AssetRequest request = new AssetRequest();
         ReflectionTestUtils.setField(request, "status", AssetStatus.UNUSED);

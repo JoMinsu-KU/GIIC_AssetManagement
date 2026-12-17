@@ -53,6 +53,7 @@ public class AssetService {
 
     private final AssetRepository assetRepository;
     private final AssetCategoryService categoryService;
+    private final AssetLocationService locationService;
     private final AssetUsageChangeHistoryRepository assetUsageChangeHistoryRepository;
     private final AssetImageRepository assetImageRepository;
     private final TransferRepository transferRepository;
@@ -146,7 +147,7 @@ public class AssetService {
 
     @Transactional(readOnly = true)
     public List<String> getDistinctLocations() {
-        return assetRepository.findDistinctLocations();
+        return locationService.getLocations();
     }
 
     @Transactional

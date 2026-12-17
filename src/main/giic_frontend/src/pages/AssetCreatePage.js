@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { addAssetImages, createAsset, getAssetCategories, uploadAssetImage, ocrAssetImage } from '../api/assets';
 import AssetCategoryFields from '../components/asset/AssetCategoryFields';
+import AssetLocationInput from '../components/asset/AssetLocationInput';
 import '../styles/Asset.css';
 
 const MAX_ADDITIONAL_IMAGES = 4;
@@ -510,7 +511,7 @@ const AssetCreatePage = () => {
                                 </div>
                                 <div className="form-group asset-create-span-two">
                                     <label>비치장소</label>
-                                    <input type="text" name="location" className="form-input" value={formData.location} onChange={handleChange} />
+                                    <AssetLocationInput value={formData.location} onChange={handleChange} />
                                     {errors.location && <span className="error-message">{errors.location}</span>}
                                 </div>
                             </div>

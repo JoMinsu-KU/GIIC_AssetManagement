@@ -1,3 +1,4 @@
+.settings-main-content { box-sizing: border-box; }
 .settings-page { max-width: 1440px; margin: 0 auto; padding: 34px 32px 70px; color: #18283e; }
 .settings-heading { display: flex; justify-content: space-between; margin-bottom: 25px; }
 .settings-heading h1 { font-size: 29px; margin: 4px 0 8px; }
@@ -49,5 +50,14 @@
 .settings-minor-list { margin-left: 20px; }
 .settings-inline-edit { display: flex; flex: 1; gap: 7px; flex-wrap: wrap; }
 .settings-inline-edit input { flex: 1; min-width: 130px; }
+.settings-tabs { flex-wrap: wrap; }
+.settings-location-create label { display: block; margin-bottom: 8px; color: #52637b; font-size: 14px; font-weight: 600; }
+.settings-location-form-row { display: flex; gap: 12px; }
+.settings-location-form-row input { flex: 1; min-width: 0; }
+.settings-location-form-row button { border: 0; border-radius: 8px; padding: 10px 20px; background: #4d65d8; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.settings-location-form-row button:disabled, .settings-section-title button:disabled { opacity: .55; cursor: default; }
+.settings-location-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; list-style: none; margin: 0; padding: 0; }
+.settings-location-list li { padding: 15px 0; border-bottom: 1px solid #edf1f6; overflow-wrap: anywhere; font-size: 14px; }
+@media (max-width: 600px) { .settings-location-form-row { flex-direction: column; } .settings-location-list { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .settings-category-list, .settings-create-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .settings-page { padding: 22px 15px 50px; } .settings-stats { grid-template-columns: 1fr; } .settings-section-title { align-items: stretch; flex-direction: column; } .settings-section-title input { width: 100%; } }

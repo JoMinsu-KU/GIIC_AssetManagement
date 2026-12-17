@@ -15,6 +15,7 @@ import { getAssetTransferHistory } from '../api/transfers';
 import AssetRequestActions from '../components/asset/AssetRequestActions';
 import AssetImageGallery from '../components/asset/AssetImageGallery';
 import AssetCategoryFields from '../components/asset/AssetCategoryFields';
+import AssetLocationInput from '../components/asset/AssetLocationInput';
 import TransferHistoryModal from '../components/transfer/TransferHistoryModal';
 import ConfirmModal from '../components/common/ConfirmModal';
 import MessageModal from '../components/common/MessageModal';
@@ -568,7 +569,7 @@ const AssetDetailPage = () => {
                                             </div>
                                             <div className="form-group">
                                                 <label>비치장소</label>
-                                                <input type="text" name="location" className="form-input" value={formData.location || ''} onChange={handleChange} />
+                                                <AssetLocationInput value={formData.location} onChange={handleChange} />
                                             </div>
                                             <div className="form-group">
                                                 <label>상태</label>
@@ -738,6 +739,8 @@ const AssetDetailPage = () => {
                                     {renderDetailRow('자산번호', asset.assetNo, 'asset-detail-strong')}
                                     {renderDetailRow('물품명', asset.name)}
                                     {renderDetailRow('모델명', asset.model)}
+                                    {asset.majorCategory === '컴퓨팅' && asset.gpuInfo &&
+                                        renderDetailRow('GPU / 칩셋', asset.gpuInfo)}
                                     {renderDetailRow('규격', asset.spec)}
                                     {renderDetailRow('대분류', asset.majorCategory)}
                                     {renderDetailRow('중분류', asset.subcategory)}

@@ -429,7 +429,7 @@ const TransferRequestModal = ({
                                                         </button>
                                                     </li>
                                                 )) : (
-                                                    <li className="transfer-location-empty">일치하는 등록 장소가 없습니다.</li>
+                                                    <li className="transfer-location-empty">일치하는 장소가 없습니다. 시스템 설정 → 장소 관리에서 등록해주세요.</li>
                                                 )}
                                             </ul>
                                         )}

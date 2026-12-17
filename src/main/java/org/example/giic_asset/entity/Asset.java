@@ -29,6 +29,9 @@ public class Asset extends BaseEntity {
 
     private String spec;
 
+    @Column(name = "gpu_info", length = 255)
+    private String gpuInfo;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private AssetCategory category;

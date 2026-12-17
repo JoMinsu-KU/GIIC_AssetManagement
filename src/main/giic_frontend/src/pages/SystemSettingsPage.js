@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import AssetLocationSettings from '../components/asset/AssetLocationSettings';
 import {
     createCategory, getAccessDashboard, getAdminCategories, renameCategory, setCategoryActive
 } from '../api/settings';
@@ -138,19 +139,23 @@ const SystemSettingsPage = () => {
     );
 
     return (
-        <DashboardLayout>
+        <DashboardLayout contentClassName="settings-main-content">
             <div className="settings-page">
                 <div className="settings-heading">
                     <div><p className="settings-eyebrow">시스템 관리</p><h1>시스템 설정</h1>
-                        <p>접속 현황을 확인하고 자산 분류를 관리합니다.</p></div>
+                        <p>접속 현황을 확인하고 자산 분류와 장소를 관리합니다.</p></div>
                 </div>
                 <div className="settings-tabs" role="tablist" aria-label="시스템 설정 메뉴">
                     <button type="button" className={tab === 'access' ? 'selected' : ''}
                         onClick={() => setTab('access')}>접속 현황</button>
                     <button type="button" className={tab === 'categories' ? 'selected' : ''}
                         onClick={() => setTab('categories')}>자산 분류 관리</button>
+                    <button type="button" className={tab === 'locations' ? 'selected' : ''}
+                        onClick={() => { setMessage(''); setTab('locations'); }}>장소 관리</button>
                 </div>
                 {message && <div className="settings-message" role="status">{message}</div>}
+
+                {tab === 'locations' && <AssetLocationSettings />}
 
                 {tab === 'access' && <>
                     <div className="settings-section-title"><h2>사용자 접속 현황</h2>

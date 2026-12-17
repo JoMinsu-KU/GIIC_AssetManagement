@@ -21,6 +21,7 @@ public class AssetResponse {
     private String name;
     private String model;
     private String spec;
+    private String gpuInfo;
     private Long categoryId;
     private Long majorCategoryId;
     private String majorCategory;
@@ -68,6 +69,7 @@ public class AssetResponse {
                 .name(asset.getName())
                 .model(asset.getModel())
                 .spec(asset.getSpec())
+                .gpuInfo(asset.getGpuInfo())
                 .categoryId(asset.getCategory() == null ? null : asset.getCategory().getId())
                 .majorCategoryId(asset.getCategory() == null || asset.getCategory().getParent() == null
                         ? null : asset.getCategory().getParent().getId())
